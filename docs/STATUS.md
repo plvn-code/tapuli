@@ -14,7 +14,7 @@
   favicon «T» + link preview.
 
 ## Not done yet
-- Not on GitHub / Vercel yet. To ship: `~/Desktop/_ig/ship.sh tapuli tapuli <vercel-project>` (check the name is free).
+- Live: https://tapuli.vercel.app (Vercel project tapuli, vladgogal). GitHub: https://github.com/plvn-code/tapuli (public). Redeploy: `~/Desktop/_ig/ship.sh tapuli tapuli tapuli`. noindex until the real domain.
 
 ## Questions for the client
 1. **Prices** — none are published (Direct only). Price per pair for fluffy and teddy? Is −30% still on (from 19.11)?

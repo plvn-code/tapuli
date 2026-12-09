@@ -240,5 +240,5 @@ export const HOME = {
     lines: [U("Відправка протягом 3 днів"), U("Доставка по всій Україні")],
     cta1: { href: "/catalog", label: U("Усі тапулі") },
   },
-  insta: ["DaJGPNekSCM_6", "DaJGPNekSCM_2", "DaJEyhJEX05_0", "DaJGPNekSCM_1", "DaJGPNekSCM_7", "DaJGPNekSCM_3"],
+  insta: ["ig_beige", "ig_black", "ig_pink", "ig_olive", "ig_yellow", "ig_milk"] // client photos 2026-12-10,
 };

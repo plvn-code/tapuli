@@ -48,17 +48,19 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
         </div>
       </section>
 
-      <section className="sec" aria-labelledby="new-h">
-        <header className="dm-head wrap" data-reveal>
-          <h2 id="new-h" className="dm-h">
-            {P(H.fresh.title)}
-          </h2>
-          <Link href={L("/catalog?c=new")} className="lux-link">
-            {P(H.fresh.link)}
-          </Link>
-        </header>
-        <Rail cards={fresh} label={P(H.fresh.title)} />
-      </section>
+      {H.rail2 && rail2.length > 0 && (
+        <section className="sec" aria-labelledby="rail2-h">
+          <header className="dm-head wrap" data-reveal>
+            <h2 id="rail2-h" className="dm-h">
+              {P(H.rail2.label)}
+            </h2>
+            <Link href={L(`/catalog?c=${H.rail2.cat}`)} className="lux-link">
+              {t("Смотреть все", undefined, "Дивитися всі")}
+            </Link>
+          </header>
+          <Rail cards={rail2} label={P(H.rail2.label)} />
+        </section>
+      )}
 
       <section className="dm-trio wrap" aria-label={t("Хиты", undefined, "Хіти")}>
         {HOME.trio.map((x, i) => (
@@ -99,19 +101,17 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
         </div>
       </section>
 
-      {H.rail2 && rail2.length > 0 && (
-        <section className="sec sec-top0" aria-labelledby="rail2-h">
-          <header className="dm-head wrap" data-reveal>
-            <h2 id="rail2-h" className="dm-h">
-              {P(H.rail2.label)}
-            </h2>
-            <Link href={L(`/catalog?c=${H.rail2.cat}`)} className="lux-link">
-              {t("Смотреть все", undefined, "Дивитися всі")}
-            </Link>
-          </header>
-          <Rail cards={rail2} label={P(H.rail2.label)} />
-        </section>
-      )}
+      <section className="sec sec-top0" aria-labelledby="new-h">
+        <header className="dm-head wrap" data-reveal>
+          <h2 id="new-h" className="dm-h">
+            {P(H.fresh.title)}
+          </h2>
+          <Link href={L("/catalog?c=new")} className="lux-link">
+            {P(H.fresh.link)}
+          </Link>
+        </header>
+        <Rail cards={fresh} label={P(H.fresh.title)} />
+      </section>
 
       <section className="sec dm-reviews" aria-labelledby="rev-h">
         <header className="dm-head wrap" data-reveal>

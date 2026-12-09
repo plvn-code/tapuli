@@ -4,13 +4,15 @@ import { money } from "@/lib/format";
 import { langOf, pick, tr } from "@/lib/i18n";
 import { site } from "@/lib/site";
 import { tgConfigured, notifyManagers } from "@/lib/telegram";
-import { CONTACT, DELIVERY, SIZE_LABEL } from "@/lib/order";
+import { CONTACT, DELIVERY, PAYMENTS, SIZE_LABEL } from "@/lib/order";
+import { acquiringOn, createInvoice } from "@/lib/acquiring";
 
 /**
  * Orders → the shop's Telegram (bot TELEGRAM_BOT_TOKEN → chat TELEGRAM_CHAT_ID).
  * Without the bot the order text is returned with `direct: true` and the customer sends it to
  * the brand's chat (site.chat — how they take orders today) — no order is lost silently.
  * Lines are matched by product slug; prices come from the catalogue, never from the client.
+ * payment=card + MONO_TOKEN → an acquiring invoice is created and `payUrl` returned (Apple Pay / Google Pay page).
  */
 
 const hits = new Map<string, number[]>();
@@ -49,6 +51,7 @@ export async function POST(req: Request) {
   const lang = langOf(str(body.lang));
   const T = (ru: string, kz?: string, ua?: string) => tr(lang, ru, kz, ua);
   const contact = CONTACT.find((x) => x.id === str(body.contact)) ?? CONTACT[0];
+  const payment = PAYMENTS.find((x) => x.id === str(body.payment)) ?? PAYMENTS[PAYMENTS.length - 1];
 
   const raw = Array.isArray(body.lines) ? body.lines.slice(0, 30) : [];
   const lines = raw
@@ -95,14 +98,35 @@ export async function POST(req: Request) {
     `${T("Телефон", "Телефон")}: ${phone}`,
     messenger ? `${pick(lang, contact.label)}: ${messenger}` : `${T("Связь", "Байланыс")}: ${pick(lang, contact.label)}`,
     `${T("Получение", "Алу")}: ${pick(lang, delivery!.label)}${where ? ` — ${where}` : ""}`,
+    `${T("Оплата", "Төлем")}: ${pick(lang, payment.label)}`,
     comment ? `${T("Комментарий", "Түсініктеме")}: ${comment}` : null,
   ]
     .filter((x) => x !== null)
     .join("\n");
 
-  if (!tgConfigured()) return NextResponse.json({ ok: true, direct: true, id, count, text: plain });
+  // Apple Pay / Google Pay → acquiring page (only when the token is set and every line has a price)
+  let payUrl: string | null = null;
+  if (payment.id === "card" && acquiringOn() && !unpriced && total > 0) {
+    try {
+      const base = (process.env.NEXT_PUBLIC_SITE_URL || new URL(req.url).origin).replace(/\/$/, "");
+      const inv = await createInvoice({
+        id,
+        amount: total,
+        lines: lines.map((l) => ({ name: `${pick(lang, l.p.name)}${l.size ? `, ${l.size}` : ""}`, qty: l.qty, price: l.price ?? 0, code: l.p.slug })),
+        destination: `Замовлення ${id} · ${site.name}`,
+        redirectUrl: `${base}/checkout?paid=${id}`,
+        webHookUrl: `${base}/api/pay/webhook`,
+      });
+      payUrl = inv.payUrl;
+    } catch (e) {
+      console.error("[orders] acquiring failed", e); // the order still goes through; the manager sends a link
+    }
+  }
+  const paidLine = payUrl ? T("Ожидаем онлайн-оплату (ссылка выдана покупателю).", undefined, "Очікуємо онлайн-оплату (посилання видано покупцю).") : payment.id === "card" ? T("Онлайн-оплата: отправьте покупателю ссылку на оплату.", undefined, "Онлайн-оплата: надішліть покупцю посилання на оплату.") : "";
 
-  const html = [`🛍 <b>${T("Новый заказ", "Жаңа тапсырыс", "Нове замовлення")} ${id}</b>`, "", esc(plain.split("\n").slice(2).join("\n")), "", T("Подтвердите наличие и размер.", "Бар-жоғы мен өлшемін растаңыз.", "Підтвердіть наявність і розмір.")].join("\n");
+  if (!tgConfigured()) return NextResponse.json({ ok: true, direct: !payUrl, id, count, text: plain, payUrl, payment: payment.id });
+
+  const html = [`🛍 <b>${T("Новый заказ", "Жаңа тапсырыс", "Нове замовлення")} ${id}</b>`, "", esc(plain.split("\n").slice(2).join("\n")), "", paidLine || T("Подтвердите наличие и размер.", "Бар-жоғы мен өлшемін растаңыз.", "Підтвердіть наявність і розмір.")].join("\n");
   const tgUser = contact.id === "telegram" && /^[A-Za-z0-9_]{4,32}$/.test(messenger) ? messenger : "";
   try {
     await notifyManagers(html, {
@@ -112,7 +136,7 @@ export async function POST(req: Request) {
     });
   } catch (e) {
     console.error("[orders] telegram failed", e);
-    return NextResponse.json({ ok: true, direct: true, id, count, text: plain });
+    return NextResponse.json({ ok: true, direct: !payUrl, id, count, text: plain, payUrl, payment: payment.id });
   }
-  return NextResponse.json({ ok: true, id, count });
+  return NextResponse.json({ ok: true, id, count, payUrl, payment: payment.id });
 }

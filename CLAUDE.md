@@ -1,10 +1,12 @@
 # TAPULI — пухнасті тапочки (Instagram @tapuli.lux)
 
-- Client: TAPULI («Найбажаніші Insta-тапки 🇺🇦», 14K followers) — one slipper model with the «H» strap in two textures:
-  **fluffy** (long eco-fur, 10 colours, 36–41) and **teddy** (curly plush, 8 colours, 36–40). Every colour is its own
-  product (`fluffy-*`, `teddy-*`); the product page shows the other colours of the line as linked swatches (`palette`
-  in ProductView). **No prices are published** → `price=None`, cards say «Ціну уточнюйте». Orders → Direct.
-  Facts from the «Відгуки» highlight: ships from Odesa within 3 days, Nova Poshta, payment to a ФОП account.
+- Client: TAPULI («Найбажаніші Insta-тапки 🇺🇦», 14K followers) — one slipper model with the «H» strap in long eco-fur,
+  10 colours, 36–41. Every colour is its own product (`fluffy-*`); the product page shows the other colours as linked
+  swatches (`palette` in ProductView). **No prices yet** → `price=None`, cards say «Ціну уточнюйте».
+  2026-12-09 client edits: plush («teddy») line removed («в нас тільки хутряні»); Новинки = leopard + beige with the
+  client's photos (`tp_*`); checkout like their other shop shop.protovar.top: 3 steps (контакти → Нова пошта
+  відділення/поштомат → оплата) with **Apple Pay / Google Pay** (acquiring, `src/lib/acquiring.ts`, monobank by
+  default, `MONO_TOKEN`) next to **Накладений платіж**. Their tech will host it on their VPS — guide in `docs/VPS.md`.
 - Brief 2026-12-05: premium, white, **domino.ua as the example**, use the whole profile, **photos over reels**, **mobile first**.
 - Built from ~/Desktop/mias (domino.ua layout: Playfair Display + Alegreya Sans in place of paid Gill Sans Nova,
   `NEXT_PUBLIC_TYPEKIT_ID` switches Gill Sans Nova on). No videos on the site — reels are used only as still frames.

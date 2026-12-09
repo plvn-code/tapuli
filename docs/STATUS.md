@@ -13,7 +13,16 @@
   about, info (як замовити, доставка і оплата, розміри, контакти), bag → order text → Direct, wishlist,
   favicon «T» + link preview.
 
+## Client edits 2026-12-09
+- Plush («плюшеві») line removed everywhere — only fur: 10 products, 61 photos.
+- Новинки = Пухнасті тапулі Леопард + Беж with the client's new photos (sofa + marble table).
+- Checkout rebuilt after shop.protovar.top: 1 контактні дані → 2 Нова пошта (відділення / поштомат) → 3 оплата:
+  «Apple Pay / Google Pay» (acquiring page; monobank by default, `MONO_TOKEN`) | «Накладений платіж». Webhook
+  `/api/pay/webhook` → «Оплачено» in Telegram. Guide for the client's tech: `docs/VPS.md`.
+
 ## Not done yet
+- **Prices** — online payment needs a price per pair; until then the card option places the order and the manager sends a link.
+- `TELEGRAM_BOT_TOKEN`/`TELEGRAM_CHAT_ID` and `MONO_TOKEN` are not set — the client's tech connects them on their VPS.
 - Live: https://tapuli.vercel.app (Vercel project tapuli, vladgogal). GitHub: https://github.com/plvn-code/tapuli (public). Redeploy: `~/Desktop/_ig/ship.sh tapuli tapuli tapuli`. noindex until the real domain.
 
 ## Questions for the client

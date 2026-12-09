@@ -13,3 +13,10 @@ export const SIZE_LABEL: Record<string, T2> = {
   [MEASURE_SIZE]: { ru: "По моим меркам", kz: "Өз өлшемім бойынша" },
   Стандарт: { ru: "Стандарт", kz: "Стандарт" },
 };
+
+/** TAPULI payment options on /checkout (2026-12-09, client: «Оплата епл пей та гугл пей та поруч накладений платіж»).
+ *  card → acquiring page (src/lib/acquiring.ts), cod → pay at Nova Poshta on delivery. */
+export const PAYMENTS: { id: "card" | "cod"; label: T2; note: T2 }[] = [
+  { id: "card", label: { ru: "Apple Pay / Google Pay" }, note: { ru: "Онлайн-оплата карткою — швидко й безпечно" } },
+  { id: "cod", label: { ru: "Накладений платіж" }, note: { ru: "Оплата при отриманні у Новій пошті (+ комісія перевізника)" } },
+];

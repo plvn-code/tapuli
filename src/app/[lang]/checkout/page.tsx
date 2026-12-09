@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { CheckoutForm } from "./CheckoutForm";
 import { langOf, tr } from "@/lib/i18n";
 
@@ -8,5 +9,9 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
 }
 
 export default function Page() {
-  return <CheckoutForm />;
+  return (
+    <Suspense>
+      <CheckoutForm />
+    </Suspense>
+  );
 }

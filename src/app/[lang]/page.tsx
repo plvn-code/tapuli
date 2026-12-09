@@ -5,7 +5,7 @@ import { Hero } from "@/components/Hero";
 import { Rail } from "@/components/Rail";
 import { ChatIcon } from "@/components/Contact";
 import { IconInstagram } from "@/components/Icons";
-import { categories, edImg, getRaw, img, inCat, newIn, toCard } from "@/lib/catalog";
+import { edImg, getRaw, img, inCat, newIn, toCard } from "@/lib/catalog";
 import { langOf, lp, pick, tr } from "@/lib/i18n";
 import { chatName, chatUrl, instagramUrl, site } from "@/lib/site";
 
@@ -18,8 +18,6 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
   const H = C.home;
   const fresh = newIn(lang).map(toCard);
   const rail2 = H.rail2 ? inCat(H.rail2.cat, lang).map(toCard) : [];
-  const cats = categories();
-  const cat = (id: string) => cats.find((c) => c.id === id);
 
   return (
     <>
@@ -27,15 +25,12 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
 
       <section className="dm-tiles wrap" aria-label={P(H.cats.title)}>
         <div className="dm-big">
-          {HOME.bigTiles.map((b) => {
-            const c = cat(b.cat);
-            return c ? (
-              <Link key={b.cat} href={L(`/catalog?c=${b.cat}`)} className="dm-tile is-big" data-reveal>
-                <Image src={edImg(b.img)} alt="" fill sizes="(max-width: 760px) 100vw, 50vw" className="zoom-img" style={{ objectPosition: b.pos }} />
-                <span className="dm-tile-name">{P(c.name)}</span>
-              </Link>
-            ) : null;
-          })}
+          {HOME.bigTiles.map((b) => (
+            <Link key={b.href} href={L(b.href)} className="dm-tile is-big" data-reveal>
+              <Image src={edImg(b.img)} alt="" fill sizes="(max-width: 760px) 50vw, 50vw" className="zoom-img" style={{ objectPosition: b.pos }} />
+              <span className="dm-tile-name">{P(b.label)}</span>
+            </Link>
+          ))}
         </div>
         <h2 className="dm-h dm-h-tiles" data-reveal>
           {P(HOME.paletteTitle)}

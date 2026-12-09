@@ -1087,3 +1087,93 @@ main:not(:has(.hero)) {
     padding: 36px 32px 30px;
   }
 }
+
+/* ── TAPULI checkout: numbered steps, two-up delivery switch, payment tiles (Apple Pay / Google Pay | накладений) ── */
+.co-block legend {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.co-n {
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: #fff;
+  font: 500 12px/1 var(--font);
+  font-style: normal;
+  letter-spacing: 0;
+}
+.seg-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.seg-2 button {
+  padding: 14px 10px;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.pay {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.pay-opt {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  padding: 16px 14px;
+  border: 1px solid var(--line-2);
+  background: #fff;
+  text-align: left;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.pay-opt.is-on {
+  border-color: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--ink);
+}
+.pay-marks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.pay-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  height: 26px;
+  padding: 0 9px;
+  border-radius: 5px;
+  background: #000;
+  color: #fff;
+  font: 500 13px/1 -apple-system, "Helvetica Neue", Arial, sans-serif;
+  letter-spacing: 0;
+}
+.pay-mark b {
+  font-weight: 700;
+}
+.pay-mark.is-np {
+  background: #fff;
+  color: var(--ink);
+  border: 1px solid var(--line-2);
+  font-size: 12px;
+}
+.pay-name {
+  font-size: 13.5px;
+  font-weight: var(--semi);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.pay-note {
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+@media (max-width: 380px) {
+  .pay {
+    grid-template-columns: 1fr;
+  }
+}

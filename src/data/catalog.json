@@ -71,7 +71,7 @@
    ],
    "source": "DaJEbUPkYMf",
    "date": "2026-09-15",
-   "isNew": true
+   "isNew": false
   },
   {
    "slug": "fluffy-black",
@@ -141,7 +141,7 @@
    ],
    "source": "DaJEHhjEYQl",
    "date": "2026-09-15",
-   "isNew": true
+   "isNew": false
   },
   {
    "slug": "fluffy-contrast",
@@ -214,7 +214,7 @@
    ],
    "source": "DaJFNIuEZGc",
    "date": "2026-09-15",
-   "isNew": true
+   "isNew": false
   },
   {
    "slug": "fluffy-beige",
@@ -263,6 +263,8 @@
      },
      "hex": "#a38a75",
      "photos": [
+      "tp_beige_1",
+      "tp_beige_2",
       "DdSF84dCJwy_1",
       "DaJEyhJEX05_1",
       "DaJEyhJEX05_0",
@@ -274,6 +276,8 @@
     }
    ],
    "photos": [
+    "tp_beige_1",
+    "tp_beige_2",
     "DdSF84dCJwy_1",
     "DaJEyhJEX05_1",
     "DaJEyhJEX05_0",
@@ -283,7 +287,7 @@
     "Dez7Su1RRY6_f3"
    ],
    "source": "DaJEyhJEX05",
-   "date": "2026-09-15",
+   "date": "2026-12-08",
    "isNew": true
   },
   {
@@ -355,7 +359,7 @@
    ],
    "source": "DaJD4ykEV9v",
    "date": "2026-09-15",
-   "isNew": true
+   "isNew": false
   },
   {
    "slug": "fluffy-olive",
@@ -423,7 +427,7 @@
    ],
    "source": "DaJDpHeEdaT",
    "date": "2026-09-15",
-   "isNew": true
+   "isNew": false
   },
   {
    "slug": "fluffy-yellow",
@@ -492,7 +496,7 @@
    ],
    "source": "DdTfk_WolrT",
    "date": "2026-09-15",
-   "isNew": true
+   "isNew": false
   },
   {
    "slug": "fluffy-chocolate",
@@ -556,7 +560,7 @@
    ],
    "source": "DdTadqeoIeM",
    "date": "2026-09-15",
-   "isNew": true
+   "isNew": false
   },
   {
    "slug": "fluffy-navy",
@@ -623,7 +627,7 @@
    ],
    "source": "DdTa_OkozQ1",
    "date": "2026-09-15",
-   "isNew": true
+   "isNew": false
   },
   {
    "slug": "fluffy-leopard",
@@ -672,6 +676,8 @@
      },
      "hex": "radial-gradient(circle at 30% 35%,#3a2418 18%,transparent 19%),radial-gradient(circle at 70% 65%,#3a2418 16%,transparent 17%),#a7804f",
      "photos": [
+      "tp_leo_1",
+      "tp_leo_2",
       "DdSF84dCJwy_7",
       "Df2--PMoXtr_f9",
       "DdTZFkyoupU_f3",
@@ -680,560 +686,21 @@
     }
    ],
    "photos": [
+    "tp_leo_1",
+    "tp_leo_2",
     "DdSF84dCJwy_7",
     "Df2--PMoXtr_f9",
     "DdTZFkyoupU_f3",
     "DdTZFkyoupU_f6"
    ],
    "source": "DdTZFkyoupU",
-   "date": "2026-09-15",
+   "date": "2026-12-09",
    "isNew": true
-  },
-  {
-   "slug": "teddy-milk",
-   "cat": "teddy",
-   "fabric": "plush",
-   "name": {
-    "ru": "Плюшеві тапулі Молочні"
-   },
-   "price": null,
-   "old": null,
-   "sale": false,
-   "parts": [],
-   "sizes": [
-    "36",
-    "37",
-    "38",
-    "39",
-    "40"
-   ],
-   "lead": {
-    "ru": "Тиха розкіш для твого дому: неймовірно мʼякі тапулі світлого відтінку, які пасують до будь-якого образу й виглядають «чисто і дорого»."
-   },
-   "details": [
-    {
-     "ru": "Мʼякий плюшевий матеріал"
-    },
-    {
-     "ru": "Не ковзають"
-    },
-    {
-     "ru": "Легкі та комфортні"
-    },
-    {
-     "ru": "Трендова форма H"
-    },
-    {
-     "ru": "Відправка протягом 3 днів по всій Україні"
-    }
-   ],
-   "colors": [
-    {
-     "id": "milk",
-     "name": {
-      "ru": "Молочний"
-     },
-     "hex": "#f1ebdf",
-     "photos": [
-      "DXTgBo2CIYN_1",
-      "DXRlT0XCJWZ_0",
-      "DXTgBo2CIYN_0",
-      "DXTgBo2CIYN_2",
-      "DXTgBo2CIYN_3",
-      "hl_white_05"
-     ]
-    }
-   ],
-   "photos": [
-    "DXTgBo2CIYN_1",
-    "DXRlT0XCJWZ_0",
-    "DXTgBo2CIYN_0",
-    "DXTgBo2CIYN_2",
-    "DXTgBo2CIYN_3",
-    "hl_white_05"
-   ],
-   "source": "DXTgBo2CIYN",
-   "date": "2026-04-19",
-   "isNew": false
-  },
-  {
-   "slug": "teddy-black",
-   "cat": "teddy",
-   "fabric": "plush",
-   "name": {
-    "ru": "Плюшеві тапулі Чорні"
-   },
-   "price": null,
-   "old": null,
-   "sale": false,
-   "parts": [],
-   "sizes": [
-    "36",
-    "37",
-    "38",
-    "39",
-    "40"
-   ],
-   "lead": {
-    "ru": "Чорний — це завжди стиль. Ті самі тапки, які підходять до всього: мінімалістичні на вигляд і максимально комфортні на нозі."
-   },
-   "details": [
-    {
-     "ru": "Мʼякий плюшевий матеріал"
-    },
-    {
-     "ru": "Не ковзають"
-    },
-    {
-     "ru": "Легкі та комфортні"
-    },
-    {
-     "ru": "Трендова форма H"
-    },
-    {
-     "ru": "Відправка протягом 3 днів по всій Україні"
-    }
-   ],
-   "colors": [
-    {
-     "id": "black",
-     "name": {
-      "ru": "Чорний"
-     },
-     "hex": "#171616",
-     "photos": [
-      "DXThaehCFjP_1",
-      "DXRk-LuCOlm_0",
-      "DXThaehCFjP_0",
-      "DXThaehCFjP_2",
-      "hl_black_05",
-      "hl_black_04"
-     ]
-    }
-   ],
-   "photos": [
-    "DXThaehCFjP_1",
-    "DXRk-LuCOlm_0",
-    "DXThaehCFjP_0",
-    "DXThaehCFjP_2",
-    "hl_black_05",
-    "hl_black_04"
-   ],
-   "source": "DXThaehCFjP",
-   "date": "2026-04-19",
-   "isNew": false
-  },
-  {
-   "slug": "teddy-beige",
-   "cat": "teddy",
-   "fabric": "plush",
-   "name": {
-    "ru": "Плюшеві тапулі Беж"
-   },
-   "price": null,
-   "old": null,
-   "sale": false,
-   "parts": [],
-   "sizes": [
-    "35",
-    "36",
-    "37",
-    "38",
-    "39",
-    "40"
-   ],
-   "lead": {
-    "ru": "Той самий беж, який виглядає дорого: ніжні, як плед, з мінімалістичним дизайном — для тих, хто любить естетику в деталях."
-   },
-   "details": [
-    {
-     "ru": "Мʼякий плюшевий матеріал"
-    },
-    {
-     "ru": "Не ковзають"
-    },
-    {
-     "ru": "Легкі та комфортні"
-    },
-    {
-     "ru": "Трендова форма H"
-    },
-    {
-     "ru": "Відправка протягом 3 днів по всій Україні"
-    }
-   ],
-   "colors": [
-    {
-     "id": "beige",
-     "name": {
-      "ru": "Бежевий"
-     },
-     "hex": "#d8c19f",
-     "photos": [
-      "DXTgsjoiJKm_1",
-      "DXRkH-hCA7f_0",
-      "DXTgsjoiJKm_0",
-      "DXTgsjoiJKm_2",
-      "DXTgsjoiJKm_3",
-      "hl_beige_04"
-     ]
-    }
-   ],
-   "photos": [
-    "DXTgsjoiJKm_1",
-    "DXRkH-hCA7f_0",
-    "DXTgsjoiJKm_0",
-    "DXTgsjoiJKm_2",
-    "DXTgsjoiJKm_3",
-    "hl_beige_04"
-   ],
-   "source": "DXTgsjoiJKm",
-   "date": "2026-04-19",
-   "isNew": false
-  },
-  {
-   "slug": "teddy-chocolate",
-   "cat": "teddy",
-   "fabric": "plush",
-   "name": {
-    "ru": "Плюшеві тапулі Шоколад"
-   },
-   "price": null,
-   "old": null,
-   "sale": false,
-   "parts": [],
-   "sizes": [
-    "35",
-    "36",
-    "37",
-    "38",
-    "39",
-    "40"
-   ],
-   "lead": {
-    "ru": "Шоколад, який не хочеться знімати: відтінок, як гаряче какао вдома, — про стиль, затишок і той самий «дорогий» вайб."
-   },
-   "details": [
-    {
-     "ru": "Мʼякий плюшевий матеріал"
-    },
-    {
-     "ru": "Не ковзають"
-    },
-    {
-     "ru": "Легкі та комфортні"
-    },
-    {
-     "ru": "Трендова форма H"
-    },
-    {
-     "ru": "Відправка протягом 3 днів по всій Україні"
-    }
-   ],
-   "colors": [
-    {
-     "id": "choco",
-     "name": {
-      "ru": "Шоколадний"
-     },
-     "hex": "#5a3524",
-     "photos": [
-      "DXTg_7RiNR__1",
-      "DXRkfPbCHlI_0",
-      "DXTg_7RiNR__0",
-      "DXTg_7RiNR__2",
-      "DXTg_7RiNR__3",
-      "hl_choco_04"
-     ]
-    }
-   ],
-   "photos": [
-    "DXTg_7RiNR__1",
-    "DXRkfPbCHlI_0",
-    "DXTg_7RiNR__0",
-    "DXTg_7RiNR__2",
-    "DXTg_7RiNR__3",
-    "hl_choco_04"
-   ],
-   "source": "DXTg_7RiNR_",
-   "date": "2026-04-19",
-   "isNew": false
-  },
-  {
-   "slug": "teddy-olive",
-   "cat": "teddy",
-   "fabric": "plush",
-   "name": {
-    "ru": "Плюшеві тапулі Оливка"
-   },
-   "price": null,
-   "old": null,
-   "sale": false,
-   "parts": [],
-   "sizes": [
-    "36",
-    "37",
-    "38",
-    "39",
-    "40"
-   ],
-   "lead": {
-    "ru": "Твоя спокійна розкіш на кожен день: відтінок про спокій, естетику і смак. Ультрамʼякі та ідеальні під мінімалістичні образи."
-   },
-   "details": [
-    {
-     "ru": "Мʼякий плюшевий матеріал"
-    },
-    {
-     "ru": "Не ковзають"
-    },
-    {
-     "ru": "Легкі та комфортні"
-    },
-    {
-     "ru": "Трендова форма H"
-    },
-    {
-     "ru": "Відправка протягом 3 днів по всій Україні"
-    }
-   ],
-   "colors": [
-    {
-     "id": "olive",
-     "name": {
-      "ru": "Оливковий"
-     },
-     "hex": "#7d9a2b",
-     "photos": [
-      "DXRm3IiCBYQ_0",
-      "DXTiipViD8a_1",
-      "DXTiipViD8a_0",
-      "DXTiipViD8a_2",
-      "DXRm3IiCBYQ_1",
-      "hl_green_05"
-     ]
-    }
-   ],
-   "photos": [
-    "DXRm3IiCBYQ_0",
-    "DXTiipViD8a_1",
-    "DXTiipViD8a_0",
-    "DXTiipViD8a_2",
-    "DXRm3IiCBYQ_1",
-    "hl_green_05"
-   ],
-   "source": "DXRm3IiCBYQ",
-   "date": "2026-04-18",
-   "isNew": false
-  },
-  {
-   "slug": "teddy-pink",
-   "cat": "teddy",
-   "fabric": "plush",
-   "name": {
-    "ru": "Плюшеві тапулі Рожеві"
-   },
-   "price": null,
-   "old": null,
-   "sale": false,
-   "parts": [],
-   "sizes": [
-    "36",
-    "37",
-    "38",
-    "39",
-    "40"
-   ],
-   "lead": {
-    "ru": "Це просто любов з першого кроку: мʼякі, як хмаринка, і дуже ніжні на вигляд — додають «вау» навіть простому образу."
-   },
-   "details": [
-    {
-     "ru": "Мʼякий плюшевий матеріал"
-    },
-    {
-     "ru": "Не ковзають"
-    },
-    {
-     "ru": "Легкі та комфортні"
-    },
-    {
-     "ru": "Трендова форма H"
-    },
-    {
-     "ru": "Відправка протягом 3 днів по всій Україні"
-    }
-   ],
-   "colors": [
-    {
-     "id": "pink",
-     "name": {
-      "ru": "Рожевий"
-     },
-     "hex": "#e7a6b2",
-     "photos": [
-      "DXThs3NiBn__2",
-      "DXThs3NiBn__1",
-      "DXThs3NiBn__0",
-      "DXThs3NiBn__3",
-      "DXRmBX_iPvh_0",
-      "hl_pink_05"
-     ]
-    }
-   ],
-   "photos": [
-    "DXThs3NiBn__2",
-    "DXThs3NiBn__1",
-    "DXThs3NiBn__0",
-    "DXThs3NiBn__3",
-    "DXRmBX_iPvh_0",
-    "hl_pink_05"
-   ],
-   "source": "DXThs3NiBn_",
-   "date": "2026-04-19",
-   "isNew": false
-  },
-  {
-   "slug": "teddy-fuchsia",
-   "cat": "teddy",
-   "fabric": "plush",
-   "name": {
-    "ru": "Плюшеві тапулі Фуксія"
-   },
-   "price": null,
-   "old": null,
-   "sale": false,
-   "parts": [],
-   "sizes": [
-    "36",
-    "37",
-    "38",
-    "39",
-    "40"
-   ],
-   "lead": {
-    "ru": "Колір, який неможливо ігнорувати: яскраві, мʼякі та нереально стильні тапулі, які піднімають настрій і притягують погляди."
-   },
-   "details": [
-    {
-     "ru": "Мʼякий плюшевий матеріал"
-    },
-    {
-     "ru": "Не ковзають"
-    },
-    {
-     "ru": "Легкі та комфортні"
-    },
-    {
-     "ru": "Трендова форма H"
-    },
-    {
-     "ru": "Відправка протягом 3 днів по всій Україні"
-    }
-   ],
-   "colors": [
-    {
-     "id": "fuchsia",
-     "name": {
-      "ru": "Фуксія"
-     },
-     "hex": "#a3175e",
-     "photos": [
-      "DXTiL1HiP0U_1",
-      "DXRme9dCEKG_0",
-      "DXTiL1HiP0U_0",
-      "DXTiL1HiP0U_2",
-      "DXTiL1HiP0U_3",
-      "hl_fuchsia_05"
-     ]
-    }
-   ],
-   "photos": [
-    "DXTiL1HiP0U_1",
-    "DXRme9dCEKG_0",
-    "DXTiL1HiP0U_0",
-    "DXTiL1HiP0U_2",
-    "DXTiL1HiP0U_3",
-    "hl_fuchsia_05"
-   ],
-   "source": "DXTiL1HiP0U",
-   "date": "2026-04-19",
-   "isNew": false
-  },
-  {
-   "slug": "teddy-yellow",
-   "cat": "teddy",
-   "fabric": "plush",
-   "name": {
-    "ru": "Плюшеві тапулі Жовті"
-   },
-   "price": null,
-   "old": null,
-   "sale": false,
-   "parts": [],
-   "sizes": [
-    "36",
-    "37",
-    "38",
-    "39",
-    "40"
-   ],
-   "lead": {
-    "ru": "Ті самі тапки, які піднімають настрій: твій маленький дофамін щодня. Яскраві, як настрій, і дуже стильні."
-   },
-   "details": [
-    {
-     "ru": "Мʼякий плюшевий матеріал"
-    },
-    {
-     "ru": "Не ковзають"
-    },
-    {
-     "ru": "Легкі та комфортні"
-    },
-    {
-     "ru": "Трендова форма H"
-    },
-    {
-     "ru": "Відправка протягом 3 днів по всій Україні"
-    }
-   ],
-   "colors": [
-    {
-     "id": "yellow",
-     "name": {
-      "ru": "Жовтий"
-     },
-     "hex": "#f1b80c",
-     "photos": [
-      "DXRnYTxCArV_0",
-      "DXTjVz4CF2K_1",
-      "DXTjVz4CF2K_0",
-      "DXTjVz4CF2K_2",
-      "DXTjVz4CF2K_3",
-      "hl_yellow_05"
-     ]
-    }
-   ],
-   "photos": [
-    "DXRnYTxCArV_0",
-    "DXTjVz4CF2K_1",
-    "DXTjVz4CF2K_0",
-    "DXTjVz4CF2K_2",
-    "DXTjVz4CF2K_3",
-    "hl_yellow_05"
-   ],
-   "source": "DXRnYTxCArV",
-   "date": "2026-04-18",
-   "isNew": false
   }
  ],
  "fabrics": {
   "fur": {
    "ru": "Екохутро"
-  },
-  "plush": {
-   "ru": "Плюш"
   }
  },
  "cats": [
@@ -1246,16 +713,6 @@
     "ru": "Довге мʼяке екохутро · 10 кольорів"
    },
    "cover": "DdSF84dCJwy_5"
-  },
-  {
-   "id": "teddy",
-   "name": {
-    "ru": "Плюшеві тапулі"
-   },
-   "lead": {
-    "ru": "Кучерявий плюш · трендова форма H"
-   },
-   "cover": "DXTgBo2CIYN_1"
   }
  ],
  "ed": {
@@ -1283,23 +740,7 @@
    720,
    1280
   ],
-  "DXTgBo2CIYN_0": [
-   1400,
-   1867
-  ],
-  "DXTjVz4CF2K_0": [
-   1400,
-   1867
-  ],
-  "DXTiipViD8a_0": [
-   1400,
-   1867
-  ],
   "DaJGPNekSCM_4": [
-   1400,
-   1867
-  ],
-  "DXTiL1HiP0U_0": [
    1400,
    1867
   ],
@@ -1339,9 +780,17 @@
    1400,
    1867
   ],
-  "DXRm3IiCBYQ_0": [
+  "tp_leo_2": [
    1400,
    1867
+  ],
+  "tp_beige_2": [
+   1400,
+   1867
+  ],
+  "tp_leo_1": [
+   960,
+   1280
   ]
  }
 }

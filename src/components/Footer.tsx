@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { MadeBy } from "./MadeBy";
 import { C } from "@/content";
 import { categories } from "@/lib/catalog";
 import { LANG_LABEL, LANGS, lp, MULTI, pick, tr, type Lang } from "@/lib/i18n";
@@ -83,6 +84,7 @@ export function Footer({ lang }: { lang: Lang }) {
         <p className="ftr-copy">
           © {new Date().getFullYear()} {F.copy}
         </p>
+        <MadeBy />
       </div>
     </footer>
   );

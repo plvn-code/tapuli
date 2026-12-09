@@ -1177,3 +1177,83 @@ main:not(:has(.hero)) {
     grid-template-columns: 1fr;
   }
 }
+
+/* ── «Made by superio» — studio credit (as on calmrage.store), link to superio-it.com; orange on hover ── */
+.made-by {
+  --superio: #ff6a00;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 18px;
+  color: #8f8f8f;
+  transition: color 0.3s;
+}
+.made-by__label {
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+.made-by__mark {
+  flex-shrink: 0;
+  color: #cfcfcf;
+  transition: color 0.3s;
+}
+.made-by__hex {
+  stroke: currentColor;
+  transition: stroke 0.3s;
+}
+.made-by__dot {
+  fill: currentColor;
+  transition: fill 0.3s;
+}
+.made-by__word {
+  font-family: var(--font-sans), Arial, sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  letter-spacing: -0.01em;
+  line-height: 1;
+  color: #cfcfcf;
+  transition: color 0.3s;
+}
+.made-by__i {
+  position: relative;
+}
+.made-by__i::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 0.04em;
+  width: 0.28em;
+  height: 0.28em;
+  border-radius: 50%;
+  background: currentColor;
+  transform: translateX(-50%);
+  transition: background 0.3s;
+}
+.made-by:hover,
+.made-by:focus-visible {
+  color: #cfcfcf;
+}
+.made-by:hover .made-by__word,
+.made-by:focus-visible .made-by__word,
+.made-by:hover .made-by__mark,
+.made-by:focus-visible .made-by__mark {
+  color: #fff;
+}
+.made-by:hover .made-by__hex,
+.made-by:focus-visible .made-by__hex {
+  stroke: var(--superio);
+}
+.made-by:hover .made-by__dot,
+.made-by:focus-visible .made-by__dot {
+  fill: var(--superio);
+}
+.made-by:hover .made-by__i::after,
+.made-by:focus-visible .made-by__i::after {
+  background: var(--superio);
+}
+.made-by:focus-visible {
+  outline: 1px solid #555;
+  outline-offset: 6px;
+  border-radius: 4px;
+}

@@ -210,9 +210,10 @@ export const HOME = {
     { slug: "fluffy-leopard", label: U("Леопард") },
   ],
   trio: [
-    { slug: "fluffy-contrast", img: "DaJFNIuEZGc_0", title: U("Контраст"), sub: U("Молочний з чорним — класика, яка завжди виглядає дорого") },
-    { slug: "fluffy-ivory", img: "DaJEbUPkYMf_0", title: U("Молочний"), sub: U("Колір тихої розкоші") },
-    { slug: "fluffy-leopard", img: "DdSF84dCJwy_7", title: U("Леопард"), sub: U("Найзухваліший колір у колекції") },
+    // client photos 2026-12-10
+    { slug: "fluffy-black", img: "tr_black", title: U("Чорний"), sub: U("Колір, який обирають найчастіше") },
+    { slug: "fluffy-ivory", img: "tr_milk", title: U("Молочний"), sub: U("Колір тихої розкоші") },
+    { slug: "fluffy-beige", img: "tr_beige", title: U("Беж"), sub: U("Колір, який ніколи не вийде з моди") },
   ],
   gift: {
     title: U("Ідеальний подарунок"),

@@ -21,7 +21,7 @@
   `/api/pay/webhook` → «Оплачено» in Telegram. Guide for the client's tech: `docs/VPS.md`.
 
 ## Not done yet
-- **Prices** — online payment needs a price per pair; until then the card option places the order and the manager sends a link.
+- 2026-12-09: prices set by the client — 699 ₴ for every colour (old 1199 ₴); «Ivory» renamed «Молочний».
 - `TELEGRAM_BOT_TOKEN`/`TELEGRAM_CHAT_ID` and `MONO_TOKEN` are not set — the client's tech connects them on their VPS.
 - Live: https://tapuli.vercel.app (Vercel project tapuli, vladgogal). GitHub: https://github.com/plvn-code/tapuli (public). Redeploy: `~/Desktop/_ig/ship.sh tapuli tapuli tapuli`. noindex until the real domain.
 

@@ -2,7 +2,7 @@
 
 - Client: TAPULI («Найбажаніші Insta-тапки 🇺🇦», 14K followers) — one slipper model with the «H» strap in long eco-fur,
   10 colours, 36–41. Every colour is its own product (`fluffy-*`); the product page shows the other colours as linked
-  swatches (`palette` in ProductView). **No prices yet** → `price=None`, cards say «Ціну уточнюйте».
+  swatches (`palette` in ProductView). Prices (client, 2026-12-09): **699 ₴, old 1199 ₴** for every colour; «Ivory» is called «Молочний».
   2026-12-09 client edits: plush («teddy») line removed («в нас тільки хутряні»); Новинки = leopard + beige with the
   client's photos (`tp_*`); checkout like their other shop shop.protovar.top: 3 steps (контакти → Нова пошта
   відділення/поштомат → оплата) with **Apple Pay / Google Pay** (acquiring, `src/lib/acquiring.ts`, monobank by

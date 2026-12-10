@@ -48,6 +48,13 @@ export function CheckoutForm() {
           delivery,
           contact: "phone",
           payment: pay,
+          utm: (() => {
+            try {
+              return JSON.parse(localStorage.getItem("tapuli_utm") || "{}");
+            } catch {
+              return {};
+            }
+          })(),
           website: f.website,
           lines: bag.map((l) => ({ slug: l.slug, part: l.part, size: l.size, color: l.color, qty: l.qty })),
         }),

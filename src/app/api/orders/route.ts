@@ -6,6 +6,7 @@ import { site } from "@/lib/site";
 import { tgConfigured, notifyManagers } from "@/lib/telegram";
 import { CONTACT, DELIVERY, PAYMENTS, SIZE_LABEL } from "@/lib/order";
 import { acquiringOn, createInvoice } from "@/lib/acquiring";
+import { cleanUtm, crmId, sendToCrm } from "@/lib/crm";
 
 /**
  * Orders → the shop's Telegram (bot TELEGRAM_BOT_TOKEN → chat TELEGRAM_CHAT_ID).
@@ -103,6 +104,31 @@ export async function POST(req: Request) {
   ]
     .filter((x) => x !== null)
     .join("\n");
+
+  // the client's CRM (CRM_URL) — a failure never blocks the order, it is logged and the Telegram copy still goes out
+  try {
+    await sendToCrm({
+      id,
+      createdAt: new Date().toISOString(),
+      customer: { name, phone },
+      items: lines.map((l) => ({
+        slug: l.p.slug,
+        crmId: crmId(l.p.slug, l.size),
+        name: pick(lang, l.p.name),
+        color: l.color ? pick(lang, l.color.name) : "",
+        size: l.size,
+        qty: l.qty,
+        price: l.price,
+      })),
+      total,
+      delivery: { service: "nova_poshta", type: delivery!.id === "np-locker" ? "locker" : "branch", city, branch: address },
+      payment: payment.id,
+      comment,
+      utm: cleanUtm(body.utm),
+    });
+  } catch (e) {
+    console.error("[orders] crm failed", e);
+  }
 
   // Apple Pay / Google Pay → acquiring page (only when the token is set and every line has a price)
   let payUrl: string | null = null;

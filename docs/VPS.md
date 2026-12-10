@@ -18,6 +18,7 @@ PORT=3000 npm start               # або через pm2: pm2 start "npm start"
 | `NEXT_PUBLIC_SITE_URL` | адреса сайту, напр. `https://tapuli.ua` — для redirect після оплати і webhook |
 | `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID` | нові замовлення та повідомлення «Оплачено» у Telegram-чат менеджерів |
 | `MONO_TOKEN` | токен еквайрингу monobank (Apple Pay / Google Pay / картка) |
+| `CRM_URL`, `CRM_KEY` | передача замовлень у вашу CRM (POST з сервера, ключ — `Authorization: Bearer …`) |
 | `NEXT_PUBLIC_ALLOW_INDEXING` | `true`, коли сайт на справжньому домені |
 
 `NEXT_PUBLIC_*` вшиваються під час `npm run build` — після зміни треба перезібрати.
@@ -41,6 +42,29 @@ PORT=3000 npm start               # або через pm2: pm2 start "npm start"
 Ціни задаються в `scripts/catalog.py` (`price=` у кожного кольору) → `scripts/build.py` → `src/data/catalog.json`.
 Можна правити й прямо `src/data/catalog.json` (поле `"price"`, гривні). Онлайн-оплата можлива лише для товарів з ціною.
 
-## Підключення до вашої системи
-Усі дані замовлення формуються в одному місці — `src/app/api/orders/route.ts` (змінні `lines`, `name`, `phone`,
-`city`, `address`, `payment`, `total`). Щоб передавати замовлення у вашу CRM, достатньо додати там HTTP-запит.
+## Підключення до CRM
+- Після оформлення `src/app/api/orders/route.ts` (серверний route) відправляє `POST` на `CRM_URL` — ключ у браузер
+  не потрапляє. Формат — тип `CrmOrder` у `src/lib/crm.ts`:
+```json
+{
+  "id": "TA-HUPSFF", "createdAt": "2026-12-10T17:49:03.929Z",
+  "customer": { "name": "Олена Коваленко", "phone": "+380 50 123 45 67" },
+  "items": [{ "slug": "fluffy-leopard", "crmId": null, "name": "Пухнасті тапулі Леопард", "color": "Леопардовий",
+              "size": "38", "qty": 2, "price": 699 }],
+  "total": 1398,
+  "delivery": { "service": "nova_poshta", "type": "locker", "city": "Одеса", "branch": "12" },
+  "payment": "cod",
+  "comment": "",
+  "utm": { "utm_source": "instagram", "utm_campaign": "winter" }
+}
+```
+  Якщо CRM чекає інші назви полів — змініть обʼєкт у `sendToCrm(...)` у `route.ts` / `src/lib/crm.ts`.
+  Помилка CRM не зриває замовлення (логується, копія йде в Telegram).
+- **ID товарів:** список товарів і розмірів — `docs/products.csv` (10 кольорів × розміри 36–41 = 60 позицій).
+  Впишіть ID з CRM у `CRM_IDS` у `src/lib/crm.ts` — ключ `"<slug>:<розмір>"` (або просто `"<slug>"`, якщо ID один
+  на колір), і він піде в поле `crmId`.
+- **UTM:** `utm_*`, `gclid`, `fbclid`, `ttclid` з першого заходу на сайт зберігаються в браузері на 30 днів і
+  передаються разом із замовленням.
+- **Нова пошта:** зараз покупець вибирає «Відділення / Поштомат» і **вводить місто та номер вручну** — API Нової
+  пошти не підключено (довідника міст/відділень немає). Якщо потрібен вибір зі списку — підключається API НП
+  (`Address.searchSettlements`, `Address.getWarehouses`) з ключем НП на сервері.

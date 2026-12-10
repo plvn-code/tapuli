@@ -45,6 +45,16 @@ export function Header() {
   const [note, setNote] = useState(0);
   const [q, setQ] = useState("");
 
+  // keep utm_* / gclid / fbclid from the landing URL for the order (→ CRM), first touch wins for 30 days
+  useEffect(() => {
+    try {
+      const q = new URLSearchParams(window.location.search);
+      const utm = Object.fromEntries([...q].filter(([k]) => /^(utm_[a-z]+|gclid|fbclid|ttclid)$/.test(k)));
+      const old = JSON.parse(localStorage.getItem("tapuli_utm") || "null") as { _t?: number } | null;
+      if (Object.keys(utm).length && (!old || Date.now() - (old._t ?? 0) > 30 * 864e5)) localStorage.setItem("tapuli_utm", JSON.stringify({ ...utm, _t: Date.now() }));
+    } catch {}
+  }, []);
+
   useEffect(() => {
     let last = window.scrollY;
     const on = () => {

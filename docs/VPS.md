@@ -18,6 +18,8 @@ PORT=3000 npm start               # або через pm2: pm2 start "npm start"
 | `NEXT_PUBLIC_SITE_URL` | адреса сайту, напр. `https://tapuli.ua` — для redirect після оплати і webhook |
 | `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID` | нові замовлення та повідомлення «Оплачено» у Telegram-чат менеджерів |
 | `MONO_TOKEN` | токен еквайрингу monobank (Apple Pay / Google Pay / картка) |
+| `ADMIN_USER`, `ADMIN_PASSWORD` | вхід в адмінку `/admin` (без пароля — стандартний, панель попереджає) |
+| `BLOB_READ_WRITE_TOKEN` | лише для Vercel: де адмінка зберігає правки. На VPS не потрібен — правки пишуться у файл |
 | `CRM_URL`, `CRM_KEY` | передача замовлень у вашу CRM (POST з сервера, ключ — `Authorization: Bearer …`) |
 | `NEXT_PUBLIC_ALLOW_INDEXING` | `true`, коли сайт на справжньому домені |
 
@@ -41,6 +43,13 @@ PORT=3000 npm start               # або через pm2: pm2 start "npm start"
 ## Ціни
 Ціни задаються в `scripts/catalog.py` (`price=` у кожного кольору) → `scripts/build.py` → `src/data/catalog.json`.
 Можна правити й прямо `src/data/catalog.json` (поле `"price"`, гривні). Онлайн-оплата можлива лише для товарів з ціною.
+
+## Адмінка `/admin`
+- Менеджер з телефона чи компʼютера змінює каталог: ціну й стару ціну, «Новинка», приховати колір, порядок, назву,
+  опис, розміри. Це шар правок поверх каталогу (`src/lib/overrides*.ts`), сам каталог не перезаписується.
+- **Де зберігається:** на VPS — у файлі `src/data/overrides.json` (зробіть його доступним для запису процесу Node і
+  не перезаписуйте при деплої, інакше правки менеджера зітруться). На Vercel — у Vercel Blob (`BLOB_READ_WRITE_TOKEN`).
+- Сторінки оновлюються раз на хвилину (`revalidate = 60`), ціна в замовленні й оплаті береться з правок одразу.
 
 ## Підключення до CRM
 - Після оформлення `src/app/api/orders/route.ts` (серверний route) відправляє `POST` на `CRM_URL` — ключ у браузер

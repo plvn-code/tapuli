@@ -10,7 +10,7 @@ import { LANG_LABEL, pick, type Lang, type T2 } from "./i18n";
 
 export type CatId = string;
 
-interface RawColor {
+export interface RawColor {
   id: string;
   name: T2;
   hex: string;
@@ -40,6 +40,8 @@ export interface RawProduct {
   source: string;
   date: string;
   isNew: boolean;
+  /** Admin sort boost (lib/overrides): higher shows earlier in every list. 0 by default. */
+  weight?: number;
 }
 
 export interface Color {
@@ -72,6 +74,7 @@ export interface Product {
   source: string;
   date: string;
   isNew: boolean;
+  weight: number;
 }
 
 const DATA = data as unknown as { products: RawProduct[]; fabrics: Record<string, T2>; cats: Category[]; ed: Record<string, [number, number]> };
@@ -98,13 +101,16 @@ export function localize(p: RawProduct, lang: Lang): Product {
     source: p.source,
     date: p.date,
     isNew: p.isNew,
+    weight: p.weight ?? 0,
   };
 }
 
-export const products = (lang: Lang) => RAW.map((p) => localize(p, lang));
-export const getRaw = (slug: string) => RAW.find((p) => p.slug === slug) ?? null;
-export function getProduct(slug: string, lang: Lang) {
-  const p = getRaw(slug);
+// Every list function takes an optional `raw` list so the server can pass the admin-merged,
+// hidden-filtered products (lib/catalog-live) instead of the generated RAW. Defaults to RAW.
+export const products = (lang: Lang, raw: RawProduct[] = RAW) => raw.map((p) => localize(p, lang));
+export const getRaw = (slug: string, raw: RawProduct[] = RAW) => raw.find((p) => p.slug === slug) ?? null;
+export function getProduct(slug: string, lang: Lang, raw: RawProduct[] = RAW) {
+  const p = getRaw(slug, raw);
   return p ? localize(p, lang) : null;
 }
 
@@ -118,7 +124,7 @@ export interface Category {
 export const CATEGORIES: Category[] = DATA.cats;
 
 export const findCategory = (id: string) => CATEGORIES.find((c) => c.id === id) ?? null;
-export const categories = () => CATEGORIES.filter((c) => RAW.some((p) => p.cat === c.id));
+export const categories = (raw: RawProduct[] = RAW) => CATEGORIES.filter((c) => raw.some((p) => p.cat === c.id));
 
 export const img = (id: string) => `/images/p/${id}.webp`;
 export const edImg = (id: string) => `/images/ed/${id}.webp`;
@@ -126,14 +132,16 @@ export const postUrl = (code: string) => `https://www.instagram.com/p/${code}/`;
 
 /** lowest price a customer can pay (a set sold by pieces → the cheapest piece) */
 export const fromPrice = (p: Pick<Product, "price" | "parts">) => p.price ?? (p.parts.length ? Math.min(...p.parts.map((x) => x.price)) : null);
-const byDate = (a: { date: string }, b: { date: string }) => b.date.localeCompare(a.date);
-export const newIn = (lang: Lang) => products(lang).filter((p) => p.isNew).sort(byDate);
-export const inCat = (cat: CatId, lang: Lang) => products(lang).filter((p) => p.cat === cat).sort(byDate);
+// Admin weight first (higher = earlier), then newest by date.
+const byRank = (a: { date: string; weight: number }, b: { date: string; weight: number }) =>
+  (b.weight ?? 0) - (a.weight ?? 0) || b.date.localeCompare(a.date);
+export const newIn = (lang: Lang, raw: RawProduct[] = RAW) => products(lang, raw).filter((p) => p.isNew).sort(byRank);
+export const inCat = (cat: CatId, lang: Lang, raw: RawProduct[] = RAW) => products(lang, raw).filter((p) => p.cat === cat).sort(byRank);
 
-export function related(p: Product, lang: Lang, n = 10) {
-  const all = products(lang);
-  const same = all.filter((x) => x.slug !== p.slug && x.cat === p.cat).sort(byDate);
-  const rest = all.filter((x) => x.slug !== p.slug && x.cat !== p.cat).sort(byDate);
+export function related(p: Product, lang: Lang, n = 10, raw: RawProduct[] = RAW) {
+  const all = products(lang, raw);
+  const same = all.filter((x) => x.slug !== p.slug && x.cat === p.cat).sort(byRank);
+  const rest = all.filter((x) => x.slug !== p.slug && x.cat !== p.cat).sort(byRank);
   return [...same, ...rest].slice(0, n);
 }
 
@@ -152,8 +160,8 @@ export const SORTS: { id: string; name: T2 }[] = [
 ].filter((s) => !s.id || RAW.some((p) => p.price !== null)); // no prices published → no price sorting
 
 /** base list for a category (before size / fabric filters) */
-export function scope(q: Pick<Query, "c">, lang: Lang) {
-  let list = products(lang);
+export function scope(q: Pick<Query, "c">, lang: Lang, raw: RawProduct[] = RAW) {
+  let list = products(lang, raw);
   if (q.c === "new") list = list.filter((p) => p.isNew);
   else if (q.c) list = list.filter((p) => p.cat === q.c);
   return list;
@@ -176,13 +184,13 @@ export function fabricsIn(list: Product[], lang: Lang) {
   return ids.filter((id) => FABRICS[id]).map((id) => ({ id, name: pick(lang, FABRICS[id]) })).sort((a, b) => a.name.localeCompare(b.name, LANG_LABEL[lang].locale));
 }
 
-export function query(q: Query, lang: Lang) {
-  let list = scope(q, lang);
+export function query(q: Query, lang: Lang, rawList: RawProduct[] = RAW) {
+  let list = scope(q, lang, rawList);
   if (q.size) list = list.filter((p) => allSizes(p).includes(q.size!));
   if (q.fabric) list = list.filter((p) => p.fabricId === q.fabric);
   if (q.q) {
     const s = q.q.toLowerCase().replace(/\s+/g, " ").trim();
-    const raw = (slug: string) => getRaw(slug)!;
+    const raw = (slug: string) => getRaw(slug, rawList)!;
     list = list.filter((p) => {
       const r = raw(p.slug);
       return [r.name.ru, r.name.kz, r.lead.ru, r.lead.kz, FABRICS[r.fabric]?.ru, FABRICS[r.fabric]?.kz, ...r.colors.flatMap((c) => [c.name.ru, c.name.kz])]
@@ -194,7 +202,7 @@ export function query(q: Query, lang: Lang) {
   const price = (p: Product) => fromPrice(p) ?? Number.MAX_SAFE_INTEGER;
   if (q.sort === "asc") list.sort((a, b) => price(a) - price(b));
   else if (q.sort === "desc") list.sort((a, b) => (fromPrice(b) ?? 0) - (fromPrice(a) ?? 0));
-  else list.sort(byDate);
+  else list.sort(byRank);
   return list;
 }
 

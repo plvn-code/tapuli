@@ -6,8 +6,12 @@ import { Rail } from "@/components/Rail";
 import { ChatIcon } from "@/components/Contact";
 import { IconInstagram } from "@/components/Icons";
 import { edImg, getRaw, img, inCat, newIn, toCard } from "@/lib/catalog";
+import { liveRaw } from "@/lib/catalog-live";
 import { langOf, lp, pick, tr } from "@/lib/i18n";
 import { chatName, chatUrl, instagramUrl, site } from "@/lib/site";
+
+// Re-read admin overrides at most once a minute so edits appear without a rebuild.
+export const revalidate = 60;
 
 /** Home in the domino.ua layout: boxed hero, line tiles + colour tiles, rails with serif heads, promo trio, gift banner, reviews, Instagram. */
 export default async function Home({ params }: { params: Promise<{ lang: string }> }) {
@@ -16,8 +20,9 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
   const P = (x: Parameters<typeof pick>[1]) => pick(lang, x);
   const L = (p: string) => lp(lang, p);
   const H = C.home;
-  const fresh = newIn(lang).map(toCard);
-  const rail2 = H.rail2 ? inCat(H.rail2.cat, lang).map(toCard) : [];
+  const raw = await liveRaw();
+  const fresh = newIn(lang, raw).map(toCard);
+  const rail2 = H.rail2 ? inCat(H.rail2.cat, lang, raw).map(toCard) : [];
 
   return (
     <>
@@ -37,7 +42,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
         </h2>
         <div className="dm-small">
           {HOME.palette.map((x, i) => {
-            const p = getRaw(x.slug);
+            const p = getRaw(x.slug, raw);
             return p ? (
               <Link key={x.slug} href={L(`/product/${x.slug}`)} className="dm-tile" data-reveal style={{ "--d": `${(i % 6) * 60}ms` } as React.CSSProperties}>
                 <Image src={img(p.photos[0])} alt="" fill sizes="(max-width: 760px) 50vw, 16vw" className="zoom-img" />

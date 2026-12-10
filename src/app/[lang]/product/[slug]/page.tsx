@@ -3,11 +3,15 @@ import { notFound } from "next/navigation";
 import { ProductView } from "./ProductView";
 import { Rail } from "@/components/Rail";
 import { RAW, findCategory, fromPrice, getProduct, img, related, toCard } from "@/lib/catalog";
+import { liveRaw } from "@/lib/catalog-live";
 import { money } from "@/lib/format";
 import { LANG_LABEL, LANGS, langOf, lp, pick, tr, type Lang } from "@/lib/i18n";
 import { site } from "@/lib/site";
 
 type Params = Promise<{ lang: string; slug: string }>;
+
+// Re-read admin overrides at most once a minute so edits appear without a rebuild.
+export const revalidate = 60;
 
 export function generateStaticParams() {
   return LANGS.flatMap((lang) => RAW.map((p) => ({ lang, slug: p.slug })));
@@ -16,7 +20,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const { lang: l, slug } = await params;
   const lang: Lang = langOf(l);
-  const p = getProduct(slug, lang);
+  const p = getProduct(slug, lang, await liveRaw());
   if (!p) return {};
   const price = fromPrice(p);
   return {
@@ -30,9 +34,10 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
 export default async function ProductPage({ params }: { params: Params }) {
   const { lang: l, slug } = await params;
   const lang: Lang = langOf(l);
-  const p = getProduct(slug, lang);
+  const raw = await liveRaw();
+  const p = getProduct(slug, lang, raw);
   if (!p) notFound();
-  const rel = related(p, lang).map(toCard);
+  const rel = related(p, lang, 10, raw).map(toCard);
   const crumbs = [
     { href: lp(lang, "/catalog"), label: tr(lang, "Каталог", "Каталог") },
     { href: lp(lang, `/catalog?c=${p.cat}`), label: pick(lang, findCategory(p.cat)?.name) },
@@ -40,7 +45,7 @@ export default async function ProductPage({ params }: { params: Params }) {
 
   return (
     <>
-      <ProductView key={p.slug} product={p} crumbs={crumbs} />
+      <ProductView key={p.slug} product={p} crumbs={crumbs} line={raw.filter((r) => r.cat === p.cat).map((r) => ({ slug: r.slug, name: pick(lang, r.colors[0].name), hex: r.colors[0].hex }))} />
       <section className="sec" aria-labelledby="rel-h">
         <header className="lux-head wrap">
           <p className="eyebrow">{site.name}</p>

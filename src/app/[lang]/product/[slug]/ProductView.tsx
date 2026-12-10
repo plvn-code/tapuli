@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { img, postUrl, RAW, type Product } from "@/lib/catalog";
+import { img, postUrl, type Product } from "@/lib/catalog";
 import { colorsWord, money } from "@/lib/format";
 import { useLang } from "@/lib/lang";
 import { HELP_SIZE, MEASURE_SIZE, SIZE_LABEL } from "@/lib/order";
@@ -16,7 +16,7 @@ import { IconArrow, IconCheck, IconClose, IconHeart, IconInstagram, IconRuler } 
 
 const SET = "all";
 
-export function ProductView({ product: p, crumbs }: { product: Product; crumbs: { href: string; label: string }[] }) {
+export function ProductView({ product: p, crumbs, line = [] }: { product: Product; crumbs: { href: string; label: string }[]; line?: { slug: string; name: string; hex: string }[] }) {
   const { add, wishlist, toggleWish, ready } = useStore();
   const { lang, t, lp, pick } = useLang();
   const hasParts = p.parts.length > 0;
@@ -45,7 +45,8 @@ export function ProductView({ product: p, crumbs }: { product: Product; crumbs: 
   const sizeWord = pick(site.sizeWord);
   const sizeText = (s: string) => (SIZE_LABEL[s] ? pick(SIZE_LABEL[s]) : s);
   // TAPULI: every colour is its own product → the palette links to the other colours of the same line
-  const palette = p.colors.length === 1 ? RAW.filter((r) => r.cat === p.cat).map((r) => ({ slug: r.slug, name: pick(r.colors[0].name), hex: r.colors[0].hex })) : [];
+  // (`line` comes from the server: admin-edited, hidden colours dropped)
+  const palette = p.colors.length === 1 ? line : [];
 
   const pickColor = (id: string) => {
     setColor(id);

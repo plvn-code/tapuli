@@ -3,6 +3,7 @@ import Link from "next/link";
 import { CatalogTools } from "./CatalogTools";
 import { ProductCard } from "@/components/ProductCard";
 import { categories, fabricsIn, findCategory, query, scope, sizesIn, toCard, type Query } from "@/lib/catalog";
+import { liveRaw } from "@/lib/catalog-live";
 import { models } from "@/lib/format";
 import { langOf, lp, pick, tr, type Lang } from "@/lib/i18n";
 import { C } from "@/content";
@@ -10,6 +11,9 @@ import { C } from "@/content";
 type SP = Promise<Record<string, string | string[] | undefined>>;
 type Params = Promise<{ lang: string }>;
 const one = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v) || undefined;
+
+// Re-read admin overrides at most once a minute so edits appear without a rebuild.
+export const revalidate = 60;
 
 function titleFor(q: Query, lang: Lang) {
   if (q.q) return `${tr(lang, "Поиск", "Іздеу")}: ${q.q}`;
@@ -29,8 +33,9 @@ export default async function CatalogPage({ params, searchParams }: { params: Pa
   const t = (ru: string, kz?: string) => tr(lang, ru, kz);
   const sp = await searchParams;
   const q: Query = { c: one(sp.c), size: one(sp.size), fabric: one(sp.fabric), sort: one(sp.sort), q: one(sp.q)?.slice(0, 60) };
-  const list = query(q, lang);
-  const base = scope(q, lang);
+  const raw = await liveRaw();
+  const list = query(q, lang, raw);
+  const base = scope(q, lang, raw);
 
   const href = (patch: Partial<Query>) => {
     const next: Query = { ...q, size: undefined, fabric: undefined, q: undefined, ...patch };
@@ -40,7 +45,7 @@ export default async function CatalogPage({ params, searchParams }: { params: Pa
     return lp(lang, `/catalog${s ? `?${s}` : ""}`);
   };
 
-  const chips = [{ id: "", name: t("Всё", "Барлығы") }, { id: "new", name: t("Новинки", "Жаңалықтар") }, ...categories().map((c) => ({ id: c.id as string, name: pick(lang, c.name) }))];
+  const chips = [{ id: "", name: t("Всё", "Барлығы") }, { id: "new", name: t("Новинки", "Жаңалықтар") }, ...categories(raw).map((c) => ({ id: c.id as string, name: pick(lang, c.name) }))];
 
   return (
     <div className="catalog">

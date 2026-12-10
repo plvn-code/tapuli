@@ -23,7 +23,7 @@
 ## Not done yet
 - 2026-12-09: prices set by the client — 699 ₴ for every colour (old 1199 ₴); «Ivory» renamed «Молочний».
 - `TELEGRAM_BOT_TOKEN`/`TELEGRAM_CHAT_ID` and `MONO_TOKEN` are not set — the client's tech connects them on their VPS.
-- 2026-12-10: sources handed to the client's programmer (he hosts it on their own domain/VPS). Added CRM hook (`src/lib/crm.ts`, `CRM_URL`/`CRM_KEY`, server POST) + UTM capture; products/sizes for CRM IDs in `docs/products.csv`; Nova Poshta is manual input (no NP API).
+- 2026-12-10: sources handed to the client's programmer (he hosts it on their own domain/VPS). Added CRM hook (`src/lib/crm.ts`, `CRM_URL`/`CRM_KEY`, server POST) + UTM capture; products/sizes for CRM IDs in `docs/products.csv`; Nova Poshta is manual input (no NP API). Merged Vlad's /admin panel (catalogue overrides; Blob on Vercel, file on VPS) — tapuli.vercel.app shares its Blob store and login with tapuli-felt.vercel.app.
 - Live: https://tapuli.vercel.app (Vercel project tapuli, vladgogal). GitHub: https://github.com/plvn-code/tapuli (public). Redeploy: `~/Desktop/_ig/ship.sh tapuli tapuli tapuli`. noindex until the real domain.
 
 ## Questions for the client

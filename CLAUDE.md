@@ -7,6 +7,10 @@
   client's photos (`tp_*`); checkout like their other shop shop.protovar.top: 3 steps (контакти → Нова пошта
   відділення/поштомат → оплата) with **Apple Pay / Google Pay** (acquiring, `src/lib/acquiring.ts`, monobank by
   default, `MONO_TOKEN`) next to **Накладений платіж**. Their tech will host it on their VPS — guide in `docs/VPS.md`.
+- 2026-12-10: sources handed to the client's programmer (hosts on their own domain/VPS). Added CRM hook
+  (`src/lib/crm.ts`, `CRM_URL`/`CRM_KEY`) + UTM capture; merged **Vlad's admin panel** `/admin` (his deploy
+  tapuli-felt.vercel.app, source pulled from that Vercel deployment): overrides layer `src/lib/overrides*.ts` +
+  `catalog-live.ts` (`liveRaw()` → pass into every catalog list fn), storage Vercel Blob or `src/data/overrides.json`.
 - Brief 2026-12-05: premium, white, **domino.ua as the example**, use the whole profile, **photos over reels**, **mobile first**.
 - Built from ~/Desktop/mias (domino.ua layout: Playfair Display + Alegreya Sans in place of paid Gill Sans Nova,
   `NEXT_PUBLIC_TYPEKIT_ID` switches Gill Sans Nova on). No videos on the site — reels are used only as still frames.

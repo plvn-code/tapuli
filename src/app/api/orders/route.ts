@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { getRaw } from "@/lib/catalog";
+import { liveRaw } from "@/lib/catalog-live";
 import { money } from "@/lib/format";
 import { langOf, pick, tr } from "@/lib/i18n";
 import { site } from "@/lib/site";
@@ -54,10 +55,11 @@ export async function POST(req: Request) {
   const contact = CONTACT.find((x) => x.id === str(body.contact)) ?? CONTACT[0];
   const payment = PAYMENTS.find((x) => x.id === str(body.payment)) ?? PAYMENTS[PAYMENTS.length - 1];
 
+  const liveList = await liveRaw(); // admin-edited prices / hidden products
   const raw = Array.isArray(body.lines) ? body.lines.slice(0, 30) : [];
   const lines = raw
     .map((l: Record<string, unknown>) => {
-      const p = getRaw(str(l.slug, 80));
+      const p = getRaw(str(l.slug, 80), liveList);
       if (!p) return null;
       const part = p.parts.find((x) => x.id === str(l.part, 40)) ?? null;
       const sizes = part ? part.sizes : p.sizes;
